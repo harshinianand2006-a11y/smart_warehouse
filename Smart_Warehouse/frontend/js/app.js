@@ -1,0 +1,10 @@
+const API='http://localhost:5000';
+const $=(q)=>document.querySelector(q);
+const esc=(v)=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+function toast(message,ok=true){const t=$('#toast');if(!t)return; t.textContent=message;t.className='toast '+(ok?'':'error');t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+async function api(path,options={}){const r=await fetch(API+path,{headers:{'Content-Type':'application/json'},...options});let data;try{data=await r.json()}catch{data={}}if(!r.ok)throw new Error(data.error||'Request failed');return data}
+function table(headers,rows){return `<div class="table-wrap"><table class="table"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function badge(v){return `<span class="badge b-${esc(String(v).replace(/ /g,'_'))}">${esc(v)}</span>`}
+function sidebar(active){return `<aside class="sidebar"><div class="brand"><span class="logo">📦</span><span class="app-name">SMART<br>WAREHOUSE</span></div><nav class="nav">${[['index.html','Dashboard'],['products.html','Products'],['inventory.html','Inventory'],['orders.html','Orders'],['suppliers.html','Suppliers'],['wastage.html','Wastage & Defects']].map(x=>`<a class="${active===x[0]?'active':''}" href="${x[0]}" title="${x[1]}">${x[1]}</a>`).join('')}</nav><div class="final-title" style="font-size: smaller; text-align: right;">Your Title Here</div></aside>`}
+document.addEventListener('click',(event)=>{const toggle=event.target.closest('.sidebar-toggle');if(toggle){document.body.classList.toggle('sidebar-collapsed');toggle.textContent=document.body.classList.contains('sidebar-collapsed')?'›':'‹'}const mobile=event.target.closest('.mobile-menu');if(mobile){document.querySelector('.sidebar')?.classList.toggle('mobile-open')}});
+(()=>{const top=$('.topbar');if(top&&!top.querySelector('.mobile-menu')){top.insertAdjacentHTML('afterbegin','<button class="icon-button mobile-menu" type="button" aria-label="Open menu">☰</button>')}})();
