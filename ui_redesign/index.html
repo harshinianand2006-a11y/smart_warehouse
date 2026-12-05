@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warely — Smart Warehouse</title>
+  <meta name="description" content="Premium Smart Warehouse Tracker UI concept">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=display" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Warely home">
+      <span class="brand-mark"><span></span><span></span></span>
+      <span class="brand-name">Warely</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-item active" href="#"><span class="nav-icon">⌂</span><span>Overview</span></a>
+      <a class="nav-item" href="#inventory"><span class="nav-icon">▦</span><span>Inventory</span><b>248</b></a>
+      <a class="nav-item" href="#"><span class="nav-icon">◫</span><span>Orders</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">↗</span><span>Dispatch</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">♧</span><span>Suppliers</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon">◎</span><span>Analytics</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="storage-card">
+        <div class="storage-row"><span>Storage capacity</span><strong>72%</strong></div>
+        <div class="storage-track"><span></span></div>
+        <small>18,420 of 25,600 units</small>
+      </div>
+      <button class="profile" type="button">
+        <span class="avatar">AK</span>
+        <span><strong>Alex Kim</strong><small>Warehouse manager</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu">☰</button>
+      <div>
+        <p class="eyebrow">MONDAY, 18 NOVEMBER</p>
+        <h1>Good morning, Alex</h1>
+      </div>
+      <div class="top-actions">
+        <label class="search"><span>⌕</span><input type="search" placeholder="Search inventory" aria-label="Search inventory"><kbd>⌘ K</kbd></label>
+        <button class="icon-button notification" type="button" aria-label="Notifications">♢<span></span></button>
+        <button class="add-button" type="button" id="addItem"><span>＋</span> Add item</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-icon green">◫</span><span class="trend positive">↗ 8.2%</span></div>
+        <p>Total inventory</p><h2>18,420</h2><small>Units across 248 SKUs</small>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-icon blue">⇄</span><span class="trend positive">↗ 12.5%</span></div>
+        <p>Active orders</p><h2>126</h2><small>38 require dispatch today</small>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-icon amber">◷</span><span class="trend neutral">Today</span></div>
+        <p>Expiry alerts</p><h2>14</h2><small>3 batches need attention</small>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-head"><span class="kpi-icon violet">◎</span><span class="trend positive">↗ 4.1%</span></div>
+        <p>Warehouse utilization</p><h2>72.4%</h2><small>Optimal operating range</small>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div><p class="panel-kicker">STOCK FLOW</p><h3>Inventory overview</h3></div>
+          <div class="segmented"><button class="active" type="button">7D</button><button type="button">30D</button><button type="button">1Y</button></div>
+        </div>
+        <div class="chart-summary"><strong>$284.6K</strong><span><b>↗ 6.8%</b> vs last week</span></div>
+        <div class="line-chart" role="img" aria-label="Static stock flow line chart">
+          <div class="y-labels"><span>30K</span><span>20K</span><span>10K</span><span>0</span></div>
+          <svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#149b73" stop-opacity=".16"/><stop offset="1" stop-color="#149b73" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid-lines"><line x1="0" y1="20" x2="700" y2="20"/><line x1="0" y1="75" x2="700" y2="75"/><line x1="0" y1="130" x2="700" y2="130"/><line x1="0" y1="185" x2="700" y2="185"/></g>
+            <path class="area" d="M0 154 C55 138,75 112,120 126 S195 154,240 116 S315 69,360 91 S430 132,480 96 S560 50,610 65 S665 42,700 28 L700 210 L0 210 Z"/>
+            <path class="line" d="M0 154 C55 138,75 112,120 126 S195 154,240 116 S315 69,360 91 S430 132,480 96 S560 50,610 65 S665 42,700 28"/>
+            <circle cx="610" cy="65" r="5"/><circle class="pulse" cx="610" cy="65" r="9"/>
+          </svg>
+          <div class="x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+      </article>
+
+      <article class="panel warehouse-panel">
+        <div class="panel-head">
+          <div><p class="panel-kicker">LIVE FLOOR</p><h3>Warehouse map</h3></div>
+          <button class="more-button" type="button" aria-label="More options">•••</button>
+        </div>
+        <div class="warehouse-stage" aria-label="Isometric warehouse visualization">
+          <div class="floor">
+            <div class="rack rack-a"><i></i><i></i><i></i><i></i><b>A</b></div>
+            <div class="rack rack-b"><i></i><i></i><i></i><i></i><b>B</b></div>
+            <div class="rack rack-c"><i></i><i></i><i></i><i></i><b>C</b></div>
+            <div class="rack rack-d"><i></i><i></i><i></i><i></i><b>D</b></div>
+            <div class="lane lane-a"></div><div class="lane lane-b"></div>
+            <div class="forklift"><span></span><i></i></div>
+            <div class="map-marker marker-a"><span>82%</span></div>
+            <div class="map-marker marker-b"><span>64%</span></div>
+          </div>
+        </div>
+        <div class="zone-list"><span><i class="dot green-dot"></i>Receiving <b>82%</b></span><span><i class="dot blue-dot"></i>Storage <b>74%</b></span><span><i class="dot amber-dot"></i>Picking <b>61%</b></span></div>
+      </article>
+
+      <article class="panel inventory-panel" id="inventory">
+        <div class="panel-head">
+          <div><p class="panel-kicker">LATEST ACTIVITY</p><h3>Inventory status</h3></div>
+          <button class="text-button" type="button">View all <span>→</span></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>SKU</th><th>Location</th><th>Stock</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="product"><i class="product-art art-one">▥</i><span><strong>Organic green tea</strong><small>Consumables</small></span></span></td><td>OGT-2048</td><td>A-04-12</td><td><strong>1,240</strong></td><td><span class="badge good">In stock</span></td></tr>
+              <tr><td><span class="product"><i class="product-art art-two">◧</i><span><strong>Cold brew concentrate</strong><small>Beverages</small></span></span></td><td>CBC-1182</td><td>B-02-08</td><td><strong>684</strong></td><td><span class="badge low">Low stock</span></td></tr>
+              <tr><td><span class="product"><i class="product-art art-three">◩</i><span><strong>Almond oat snack</strong><small>Pantry</small></span></span></td><td>AOS-7310</td><td>C-09-03</td><td><strong>2,108</strong></td><td><span class="badge good">In stock</span></td></tr>
+              <tr><td><span class="product"><i class="product-art art-four">◆</i><span><strong>Fresh berry blend</strong><small>Frozen goods</small></span></span></td><td>FBB-5504</td><td>D-01-14</td><td><strong>326</strong></td><td><span class="badge warning">Expiring</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel activity-panel">
+        <div class="panel-head"><div><p class="panel-kicker">OPERATIONS</p><h3>Recent activity</h3></div><button class="more-button" type="button">•••</button></div>
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-icon dispatch">↗</span><div><strong>Order #SW-8421 dispatched</strong><small>184 units · 12 minutes ago</small></div></div>
+          <div class="timeline-item"><span class="timeline-icon received">↓</span><div><strong>Supplier batch received</strong><small>Green Fields Co. · 38 minutes ago</small></div></div>
+          <div class="timeline-item"><span class="timeline-icon alert">!</span><div><strong>Expiry warning created</strong><small>Fresh berry blend · 1 hour ago</small></div></div>
+          <div class="timeline-item"><span class="timeline-icon count">✓</span><div><strong>Cycle count completed</strong><small>Zone C · 2 hours ago</small></div></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Item creator opened</div>
+  <script src="app.js"></script>
+</body>
+</html>
